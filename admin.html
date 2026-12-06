@@ -94,6 +94,28 @@ header h1{font-size:17px}
 <div id="dashboard" style="display:none">
 
 <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh Dashboard</button>
+  <div class="section">
+  <h2>Registration Management</h2>
+  <p class="small">
+    Control whether new customers can register on Gracioustec.
+    Existing customers can still log in.
+  </p>
+
+  <div class="payment-row">
+    <div>
+      <strong>New Customer Registration</strong>
+      <div id="registrationStatus" class="small">Loading status...</div>
+    </div>
+
+    <button
+      id="registrationToggle"
+      class="toggle inactive"
+      onclick="toggleRegistration()"
+      disabled>
+      Loading...
+    </button>
+  </div>
+  </div>
 
 <div class="stats">
 <div class="stat"><h3>Total Users</h3><strong id="totalUsers">0</strong></div>
@@ -335,7 +357,65 @@ try{result=await response.json()}catch{throw new Error("Invalid response from ad
 if(!response.ok||!result.success)throw new Error(result.message||"Admin request failed.");
 return result;
 }
+async function loadRegistrationControl(){
+  const button=document.getElementById("registrationToggle");
+  const status=document.getElementById("registrationStatus");
+  if(!button||!status)return;
 
+  button.disabled=true;
+  button.textContent="Loading...";
+  status.textContent="Checking registration setting...";
+
+  try{
+    const result=await callAdmin("get_registration_status");
+    if(!result)return;
+
+    const enabled=Boolean(result.enabled);
+    button.textContent=enabled?"ON":"OFF";
+    button.className="toggle "+(enabled?"active":"inactive");
+    status.textContent=enabled
+      ?"Registration is OPEN. New customers can register."
+      :"Registration is CLOSED. New customers cannot register.";
+    button.disabled=false;
+  }catch(error){
+    button.textContent="Unavailable";
+    status.textContent=error.message;
+  }
+}
+
+async function toggleRegistration(){
+  const button=document.getElementById("registrationToggle");
+  const nextEnabled=button.textContent.trim()!=="ON";
+
+  const question=nextEnabled
+    ?"Open registration? New customers will be able to create accounts."
+    :"Close registration? New customers will no longer be able to create accounts.";
+
+  if(!confirm(question))return;
+
+  button.disabled=true;
+  button.textContent="Saving...";
+
+  try{
+    const result=await callAdmin("toggle_registration",{
+      is_enabled:nextEnabled
+    });
+    if(!result)return;
+
+    button.textContent=result.enabled?"ON":"OFF";
+    button.className="toggle "+(result.enabled?"active":"inactive");
+
+    document.getElementById("registrationStatus").textContent=
+      result.enabled
+      ?"Registration is OPEN. New customers can register."
+      :"Registration is CLOSED. New customers cannot register.";
+
+    showSuccess(result.message||"Registration setting updated.");
+  }catch(error){
+    alert(error.message);
+    await loadRegistrationControl();
+  }
+  }
 async function loadDashboard(){
 const loading=document.getElementById("loading");
 const dashboard=document.getElementById("dashboard");
@@ -348,6 +428,7 @@ const result=await callAdmin("get_data");
 if(!result)return;
 loading.style.display="none";
 dashboard.style.display="block";
+  await loadRegistrationControl();
 const s=result.stats||{};
 const set=(id,value)=>document.getElementById(id).textContent=value;
 set("totalUsers",Number(s.total_users||0).toLocaleString("en-NG"));
