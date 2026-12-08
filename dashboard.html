@@ -240,6 +240,53 @@ font-weight:bold;margin-top:12px
 }
 .modification-download:disabled{opacity:.6}
 .modification-empty{color:var(--muted);font-size:12px;padding:12px 0;line-height:1.6}
+   /* WHATSAPP GROUP CARD */
+.whatsapp-group-card{
+display:flex;
+align-items:center;
+gap:12px;
+background:linear-gradient(120deg,#063b2b,#087f3d);
+padding:16px;
+border-radius:14px;
+margin-bottom:17px;
+color:white;
+box-shadow:0 5px 18px rgba(6,59,43,.13);
+}
+
+.whatsapp-group-icon{
+width:43px;
+height:43px;
+min-width:43px;
+border-radius:12px;
+background:rgba(255,255,255,.16);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:23px;
+}
+
+.whatsapp-group-text{
+flex:1;
+min-width:0;
+}
+
+.whatsapp-group-text strong{
+display:block;
+font-size:14px;
+margin-bottom:5px;
+}
+
+.whatsapp-group-text span{
+display:block;
+font-size:11px;
+line-height:1.5;
+color:#e4f5e9;
+}
+
+.whatsapp-group-arrow{
+font-size:22px;
+font-weight:bold;
+}
 
 @media(min-width:700px){
 body{padding-bottom:25px}
@@ -327,6 +374,22 @@ body{padding-bottom:25px}
 <div class="nigeria-clock-time" id="nigeriaClockTime">Loading time...</div>
 <div class="nigeria-clock-date" id="nigeriaClockDate">Loading date...</div>
 </div>
+   <!-- GRACIOUSTEC WHATSAPP GROUP -->
+<a href="https://chat.whatsapp.com/GbjBAxJlP2H9sEAhjM18hb?s=cl&p=a&iam=2"
+target="_blank"
+rel="noopener noreferrer"
+class="whatsapp-group-card">
+
+<div class="whatsapp-group-icon">👥</div>
+
+<div class="whatsapp-group-text">
+<strong>Join Our WhatsApp Group</strong>
+<span>Get updates, announcements and connect with Gracioustec.</span>
+</div>
+
+<div class="whatsapp-group-arrow">➜</div>
+
+</a>
 
 <div class="account-card" id="walletCard" style="background:linear-gradient(120deg,#063b2b,#087f3d);color:white;border:0;padding:20px">
 <div style="font-size:13px;opacity:.9">Available Wallet Balance</div>
